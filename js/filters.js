@@ -20,20 +20,66 @@ function setupFilter(id, entries, render, empty) {
   buttons.forEach(b => b.addEventListener('click', () => show(b.dataset.category)));
   show(buttons[0].dataset.category);
 }
-// ===== PUBLICATIONS: group by year, highlight author, link to paper =====
+// ===== PUBLICATIONS: group by year, highlight author, optional hyperlink =====
 setupFilter('publications', publications, (items, root) => {
+
   let year;
-  [...items].sort((a,b) => b.year-a.year).forEach(p => {
-    if (p.year !== year) { year = p.year; root.append(element('h3', String(year), 'year')); }
+
+  [...items].sort((a, b) => b.year - a.year).forEach(p => {
+
+    // Group publications by year
+    if (p.year !== year) {
+      year = p.year;
+      root.append(element('h3', String(year), 'year'));
+    }
+
     const row = element('article', '', 'entry');
     const citation = element('p');
-    p.authors.split(/(Hadjiliasi,? A\.?)/gi).forEach(part => citation.append(/Hadjiliasi/i.test(part) ? element('strong',part) : document.createTextNode(part)));
-    citation.append(document.createTextNode(' ('+p.year+'). '));
-    const link = element('a',p.title); link.href = p.url || 'https://scholar.google.com/scholar?q='+encodeURIComponent(p.title); link.target='_blank'; link.rel='noopener';
-    citation.append(link,document.createTextNode('. '+p.venue)); row.append(citation);
-    if(p.award) row.append(element('span',p.award,'award')); root.append(row);
+
+    // Highlight your name in the author list
+    p.authors.split(/(Hadjiliasi,? A\.?)/gi).forEach(part =>
+      citation.append(
+        /Hadjiliasi/i.test(part)
+          ? element('strong', part)
+          : document.createTextNode(part)
+      )
+    );
+
+    // Display publication year
+    citation.append(document.createTextNode(' (' + p.year + '). '));
+
+    // Create a hyperlink only if a URL is manually provided
+    if (p.url && p.url.trim() !== '') {
+
+      const link = element('a', p.title);
+      link.href = p.url;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+
+      citation.append(link);
+
+    } else {
+
+      // Display the title without a hyperlink
+      citation.append(document.createTextNode(p.title));
+
+    }
+
+    // Display publication venue
+    citation.append(document.createTextNode('. ' + p.venue));
+
+    row.append(citation);
+
+    // Display award if applicable
+    if (p.award) {
+      row.append(element('span', p.award, 'award'));
+    }
+
+    root.append(row);
+
   });
-},'No publications in this category yet.');
+
+}, 'No publications in this category yet.');
 // ===== FUNDING AND SUPERVISION =====
 function renderEntries(items, root) {
   items.forEach(item => { const row=element('article','','entry'); row.append(element('h3',(item.year ? item.year+' · ' : '')+item.title),element('p',item.details,'muted')); if(item.amount) row.append(element('p',item.amount)); root.append(row); });
