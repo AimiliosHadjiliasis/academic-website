@@ -1,0 +1,102 @@
+/* 1. GLOBAL DESIGN — change these variables to recolour the whole site. */
+:root{--blue:#3155d9;--link:#2159b7;--ink:#121c33;--muted:#53647d;--line:#dce3ef;--soft:#edf1ff;--white:#fff;--width:1200px;--font:Inter,Arial,Helvetica,sans-serif;--header:78px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 20px)}body{margin:0;background:var(--white);color:var(--ink);font:400 16px/1.7 var(--font);overflow-wrap:anywhere}a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}button{font:inherit;cursor:pointer}a:focus-visible,button:focus-visible{outline:3px solid #3155d9;outline-offset:4px}h1,h2,h3,p{margin:0 0 .8em}h1,h2,h3{line-height:1.25;letter-spacing:-.025em}h2,.about-copy h1{font-size:clamp(1.65rem,2.6vw,2rem);font-weight:700;letter-spacing:-.025em;margin-bottom:1.1em}h3{font-size:1.12rem;margin-top:1.2em}ul{padding-left:1.3em;margin:0 0 1.1rem}li{margin:.38rem 0}.muted{color:var(--muted)}.skip{position:absolute;left:1rem;top:-100px;background:white;padding:10px;z-index:10}.skip:focus{top:8px}
+/* 2. NAVIGATION — single-page anchor links and compact mobile menu. */
+.header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}.nav-wrap{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:flex-start;gap:clamp(16px,2.5vw,36px);padding:14px clamp(16px,3vw,38px);min-height:var(--header)}.brand{font-size:1.08rem;font-weight:750;letter-spacing:-.035em;color:var(--ink);white-space:nowrap}nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}nav a{display:block;padding:10px 11px;color:var(--muted);font-size:.88rem;font-weight:700;line-height:1.35;border-radius:11px;text-decoration:none}nav a:hover,nav a[aria-current]{background:var(--soft);color:var(--blue);text-decoration:none}.menu{display:none;background:white;border:1px solid var(--line);border-radius:10px;padding:9px 14px;color:var(--ink);font-weight:700}
+/* 3. MAIN SECTIONS — open academic layout, no cards or fixed heights. */
+.container{width:min(var(--width),100% - clamp(32px,8vw,100px));margin:auto}main>section{padding:clamp(32px,5vw,60px) 0;border-bottom:1px solid var(--line)}main>section:last-child{border:0;padding-bottom:75px}section h3:first-child{margin-top:0}
+/* 4. ABOUT ME — profile left, biography and education right. */
+.about-grid{display:grid;grid-template-columns:minmax(220px,29%) minmax(0,1fr);gap:clamp(28px,5vw,68px);align-items:start}.profile{text-align:center;min-width:0}.profile p{font-size:.93rem;line-height:1.45;margin-bottom:8px}.profile p a{font-weight:600}.social{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:17px}.social a{display:grid;place-items:center;width:44px;height:44px;color:#1562ba;border-radius:7px}.social a:hover{background:var(--soft);text-decoration:none}.social svg{width:32px;height:32px}.cv-icon{font-size:25px;font-weight:800;line-height:1}.social .unconfigured{cursor:default;opacity:.55}.intro{font-size:1.04rem;color:var(--muted);line-height:1.8}.primary{display:inline-flex;align-items:center;gap:12px;background:var(--blue);color:white;border-radius:12px;padding:10px 18px;font-weight:700;font-size:.9rem;min-height:44px}.primary:hover{background:#2645bb;text-decoration:none}.about-columns{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:26px;padding-top:0}.about-columns h3{margin:0 0 14px;font-size:1.28rem}.about-columns li{font-size:.95rem}
+/* 5. CATEGORY BUTTONS AND LISTS */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:25px}.filters button{border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);padding:9px 15px;font-size:.88rem;font-weight:700;min-height:44px;max-width:100%;white-space:normal}.filters button:hover{background:var(--soft);color:var(--blue)}.filters button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:white}.results{min-width:0}.year{font-size:1.18rem;color:var(--ink);margin:26px 0 8px}.entry{padding:12px 0;border-bottom:1px solid #e9edf4}.entry:last-child{border:0}.entry p{margin:0 0 5px}.entry h3{margin:0 0 6px;font-size:1.02rem}.entry a{font-weight:600}.award{display:inline-block;color:#77520e;background:#fff7e3;border-radius:5px;padding:2px 8px;font-weight:700;font-size:.82rem}
+/* 6. FULL BIOGRAPHY */
+.biography{min-width:0;max-width:none;margin:0;padding:0 0 40px}.biography h1{margin:0 0 12px}.biography p{line-height:1.85;color:var(--muted);margin-bottom:1.3em}.back{display:inline-block;font-weight:700;margin-bottom:20px}
+/* 7. RESPONSIVE BREAKPOINTS — tablet, phone, very narrow screens. */
+@media(max-width:1120px){.nav-wrap{justify-content:space-between}.menu{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px 18px;max-height:calc(100dvh - var(--header));overflow:auto}nav.open{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav a{min-height:44px;display:flex;align-items:center}}
+@media(max-width:740px){:root{--header:68px}.about-grid{grid-template-columns:1fr;gap:30px}.profile{max-width:420px;margin:auto}.about-columns{gap:18px}.container{width:calc(100% - 36px)}.intro{font-size:1rem}.nav-wrap{padding:10px 18px}.filters{gap:7px}.filters button{padding:9px 12px}}
+@media(max-width:480px){.about-columns{grid-template-columns:1fr;gap:0}.brand{font-size:.95rem;white-space:normal}.nav-wrap{gap:8px}.menu{flex-shrink:0;font-size:.85rem}.container{width:calc(100% - 30px)}nav.open{grid-template-columns:1fr}.social a{width:44px}.filters button{font-size:.83rem}body{font-size:15px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 8. SHARED PROFILE AND ABOUT/BIOGRAPHY LAYOUT — reference screenshot alignment. */
+.about-grid{grid-template-columns:minmax(230px,29%) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.portrait{width:min(100%,270px);aspect-ratio:4/5;margin:0 auto 18px;border:3px solid var(--blue);border-radius:14px;overflow:hidden;background:var(--soft)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.profile-name{font-size:clamp(1.25rem,2.2vw,1.65rem);font-weight:600;line-height:1.3;margin-bottom:12px;letter-spacing:-.035em}
+.profile p{font-size:.98rem;line-height:1.5}.social a{color:var(--blue)}
+.biography h1{font-size:clamp(1.9rem,3.3vw,2.55rem);font-weight:500;letter-spacing:-.035em;margin:0 0 15px}
+.intro{color:var(--ink)}
+.about-columns{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,4vw,50px);margin-top:34px}
+.education-list{list-style:none;padding:0;margin:0}.education-list li{display:flex;align-items:flex-start;gap:10px;margin:0 0 12px}.degree-icon{width:23px;height:23px;flex:none;margin-top:3px;color:var(--ink)}.degree,.institution{display:block}.institution{font-size:.85rem;color:var(--muted);margin-top:2px}.interest-list{margin:0;padding-left:1.2em}.interest-list li{margin:0 0 3px}
+.biography-grid{padding:clamp(32px,5vw,60px) 0;align-items:start}
+@media(max-width:740px){.about-grid{grid-template-columns:minmax(0,1fr);gap:30px}.portrait{width:min(100%,245px)}.about-copy h1,.biography h1{text-align:left}.profile{width:100%}}
+@media(max-width:480px){.about-columns{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+/* 9. FUNDING AND PROFESSIONAL SERVICE */
+.funding-details{margin:8px 0 4px;padding-left:1.3em}.funding-details li{margin:3px 0}.service-list{margin:0;padding-left:1.3em}
+
+/* 10. COPYRIGHT FOOTER — shared by both pages. */
+.site-footer { text-align: center; padding: clamp(36px, 5vw, 72px) 16px 24px; border-top: 1px solid var(--line); color: var(--muted); font-size: .85rem; }
+.site-footer p { margin: 0; }
+
+/* ===== 11. INDEPENDENT SECTION NAVIGATION ===== */
+@media (min-width:1121px) {
+  .nav-wrap { gap:clamp(12px,2vw,28px); }
+  nav { flex-wrap:nowrap; }
+  nav a { padding:10px 8px; white-space:nowrap; }
+}
+
+/* 12. UNIFORM MENU BUTTONS — shared dimensions for category filters only. */
+:root {
+  --menu-button-width: 140px;
+  --menu-button-height: 58px;
+  --menu-button-gap: 8px;
+  --menu-button-font: .85rem;
+}
+.filters { gap: var(--menu-button-gap); }
+.filters button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--menu-button-width);
+  width: var(--menu-button-width);
+  max-width: 100%;
+  height: var(--menu-button-height);
+  min-height: var(--menu-button-height);
+  padding: 5px 6px;
+  text-align: center;
+  font-size: var(--menu-button-font);
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: normal;
+  overflow-wrap: normal;
+}
+.menu-label-line { display: block; }
+@media (max-width:480px) {
+  nav { padding-inline: 12px; }
+  .filters { gap: var(--menu-button-gap); }
+}
+
+/* 13. COMPACT MOBILE CATEGORY MENUS — desktop dimensions remain unchanged.
+   Buttons follow their label width and wrap naturally to the next row. */
+@media (max-width: 740px) {
+  .filters {
+    gap: 7px;
+    margin-bottom: 22px;
+  }
+  .filters button {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    min-height: 36px;
+    padding: 7px 11px;
+    font-size: .81rem;
+    line-height: 1.3;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  /* Restore single-line labels whenever space permits. */
+  .filters .menu-label-line { display: inline; }
+}
